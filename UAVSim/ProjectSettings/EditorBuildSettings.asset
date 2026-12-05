@@ -194,4 +194,10 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Sandbox_Worlds/OpticalFlow.unity
     guid: c0d1e2f30415263748596a7b8c9d0e1f
+  - enabled: 1
+    path: Assets/Scenes/Final_Challenge/MiniGrandPrix_Fall2026/MiniGrandPrix_Fall2026.unity
+    guid: f525ebbd4db10ae489d3d964034d3386
+  - enabled: 1
+    path: Assets/Scenes/Final_Challenge/MiniGrandPrix_Fall2026/Autograder/MiniGrandPrix_Fall2026_Autograder.unity
+    guid: 798362c7f8f49014f90b31d076a1f5e8
   m_configObjects: {}

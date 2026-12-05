@@ -225,6 +225,10 @@ public class AutograderManager : MonoBehaviour
                 Time = Time.time - this.startTime + LevelManager.TimePenalty ?? Time.time
             });
 
+            // One greppable line per graded level for automated runs (test tooling reads the player log)
+            Debug.Log($"Autograder summary: [{LevelManager.LevelInfo.DisplayName}] [{AutograderManager.LevelInfo.Title}] score {this.levelScore}/{AutograderManager.LevelInfo.MaxPoints}, " +
+                $"tasks {this.taskIndex}/{this.tasks.Length}, time {AutograderManager.levelScores[AutograderManager.levelScores.Count - 1].Time:F1} s");
+
             if (AutograderManager.levelIndex == LevelManager.LevelInfo.AutograderLevels.Length - 1)
             {
                 LevelManager.FinishAutograder();

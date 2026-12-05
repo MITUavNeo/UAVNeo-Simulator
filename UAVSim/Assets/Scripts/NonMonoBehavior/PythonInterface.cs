@@ -105,9 +105,10 @@ public class PythonInterface
             this.pythonEndPoints.Clear();
             LevelManager.UpdateConnectedPrograms();
 
+            // Set before closing so the async thread sees it when its Receive is interrupted.
+            this.wasExitHandled = true;
             this.udpClient.Close();
             this.udpClientAsync.Close();
-            this.wasExitHandled = true;
         }
     }
 
@@ -173,6 +174,7 @@ public class PythonInterface
         physics_get_gps,           // Get GPS reading (3 floats: latitude, longitude, altitude)
         flight_takeoff,            // Arm and launch; returns bool (true = now armed, false = already armed)
         flight_land,               // Begin landing; returns bool (true = landing initiated, false = not armed or already landing)
+        physics_get_position,      // Get true world position (3 floats: east, up, north in meters); simulation only
     }
 
     /// <summary>
@@ -192,7 +194,7 @@ public class PythonInterface
     /// <summary>
     /// True if exit was properly handled.
     /// </summary>
-    private bool wasExitHandled;
+    private volatile bool wasExitHandled;
 
     #region Sync
     /// <summary>
@@ -469,6 +471,13 @@ public class PythonInterface
                         this.udpClient.Send(sendData, sendData.Length, endPoint);
                         break;
 
+                    case Header.physics_get_position:
+                        Vector3 position = drone.Physics.Position;
+                        sendData = new byte[sizeof(float) * 3];
+                        Buffer.BlockCopy(new float[] { position.x, position.y, position.z }, 0, sendData, 0, sendData.Length);
+                        this.udpClient.Send(sendData, sendData.Length, endPoint);
+                        break;
+
                     default:
                         Debug.LogError($">> Error: The function {header} is not supported by UAVSim.");
                         pythonFinished = true;
@@ -590,7 +599,16 @@ public class PythonInterface
         while (true)
         {
             IPEndPoint receiveEndPoint = new IPEndPoint(IPAddress.Any, 0);
-            byte[] data = this.udpClientAsync.Receive(ref receiveEndPoint);
+            byte[] data;
+            try
+            {
+                data = this.udpClientAsync.Receive(ref receiveEndPoint);
+            }
+            catch (Exception e) when ((e is SocketException || e is ObjectDisposedException) && this.wasExitHandled)
+            {
+                // HandleExit closed the socket to stop this thread; Receive was interrupted on purpose.
+                return;
+            }
             Header header = (Header)data[0];
 
             Drone drone = LevelManager.GetDrone();

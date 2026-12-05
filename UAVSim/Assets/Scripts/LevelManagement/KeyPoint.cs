@@ -18,6 +18,13 @@ public class KeyPoint : MonoBehaviour, IComparable<KeyPoint>
     /// </summary>
     [SerializeField]
     private int checkpointIndex = 0;
+
+    /// <summary>
+    /// If true, a crossing counts only when the drone moves along this key point's forward
+    /// direction (so flying back over a checkpoint or finish line the wrong way does nothing).
+    /// </summary>
+    [SerializeField]
+    private bool oneWay = false;
     #endregion
 
     #region Public Interface
@@ -49,8 +56,13 @@ public class KeyPoint : MonoBehaviour, IComparable<KeyPoint>
 
     private void OnTriggerEnter(Collider other)
     {
+        if (other.attachedRigidbody == null)
+        {
+            return;
+        }
+
         Drone drone = other.attachedRigidbody.GetComponent<Drone>();
-        if (drone != null)
+        if (drone != null && (!this.oneWay || Vector3.Dot(other.attachedRigidbody.linearVelocity, this.transform.forward) > 0))
         {
             switch (this.Type)
             {

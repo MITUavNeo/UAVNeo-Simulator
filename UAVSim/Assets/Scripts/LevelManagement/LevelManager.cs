@@ -94,7 +94,7 @@ public class LevelManager : MonoBehaviour
     /// y = 0 makes it interpenetrate the floor and settle tilted (skewing the
     /// camera sensors). A small positive clearance lets it drop and rest level.
     /// </summary>
-    private const float defaultSpawnHeight = 0.5f;
+    public const float defaultSpawnHeight = 0.5f;
 
     /// <summary>
     /// Extra vertical clearance (meters) added to every authored spawn point. The
@@ -126,6 +126,15 @@ public class LevelManager : MonoBehaviour
     /// The total time penalty in seconds added to the level.
     /// </summary>
     public static float TimePenalty { get { return LevelManager.instance.timePenalty; } }
+
+    /// <summary>
+    /// The index of the most recent key point a drone passed (0 = start, then checkpoints, then finish).
+    /// Read by RunDiagnostics and tests.
+    /// </summary>
+    public static int CurrentKeyPoint(int droneIndex = 0)
+    {
+        return LevelManager.instance != null && LevelManager.instance.curKeyPoints != null ? LevelManager.instance.curKeyPoints[droneIndex] : 0;
+    }
 
     /// <summary>
     /// Displays a simulation error to the screen manager and logs it to standard error.
@@ -191,8 +200,8 @@ public class LevelManager : MonoBehaviour
     {
         int finishIndex = LevelManager.instance.keyPoints.Length - 1;
 
-        // Only count if the drone has not passed the finish yet
-        if (!LevelManager.instance.failed && LevelManager.instance.curKeyPoints[droneIndex] < finishIndex)
+        // Only count if the drone passed every checkpoint and has not finished yet
+        if (!LevelManager.instance.failed && LevelManager.instance.curKeyPoints[droneIndex] == finishIndex - 1)
         {
             LevelManager.instance.curKeyPoints[droneIndex] = finishIndex;
 
@@ -515,7 +524,13 @@ public class LevelManager : MonoBehaviour
     {
         this.FindKeyPoints();
         this.SpawnPlayers();  // Depends on FindKeyPoints to find the start keypoint
-        this.SetTimeScale(1.0f);  // Depends on SpawnPlayers to create the screen manager
+        this.SetTimeScale(LaunchOptions.Current.TimeScale);  // Depends on SpawnPlayers to create the screen manager
+
+        // Automated runs (-uavsim-diagnostics): record the drone's path for test tooling
+        if (!string.IsNullOrEmpty(LaunchOptions.Current.DiagnosticsPath))
+        {
+            this.gameObject.AddComponent<RunDiagnostics>();
+        }
 
         switch (LevelManager.LevelManagerMode)
         {
@@ -619,6 +634,12 @@ public class LevelManager : MonoBehaviour
                 this.HandleBack();
             }
             this.wasConnectedProgramsChanged = false; // TODO: there is probably a data race here
+
+            // Automated runs (-uavsim-autostart): start as soon as a program connects, as if START was pressed
+            if (LaunchOptions.Current.AutoStart && this.pythonInterface.ConnectedPrograms.Length > 0 && this.simulationMode != SimulationMode.UserProgram)
+            {
+                this.HandleStart();
+            }
         }
 
         // In exploration mode, skip between checkpoints on tab key
@@ -673,6 +694,16 @@ public class LevelManager : MonoBehaviour
     {
         this.UpdateBestTimes();
         this.pythonInterface?.HandleExit();
+    }
+
+    private void OnDestroy()
+    {
+        // Release the UDP ports whenever the level unloads, unless the autograder is carrying this
+        // interface into its next tier (NextAutograderLevel caches it first). HandleExit runs once.
+        if (this.pythonInterface != null && this.pythonInterface != LevelManager.cachedPythonInterface)
+        {
+            this.pythonInterface.HandleExit();
+        }
     }
 
 

@@ -110,6 +110,12 @@ public class PhysicsModule : DroneModule
     }
 
     /// <summary>
+    /// The drone's true world position as (east, up, north) in meters: Unity (x, y, z).
+    /// Simulation only (Python physics.get_position); the real drone has no ground truth.
+    /// </summary>
+    public Vector3 Position => this.transform.position;
+
+    /// <summary>
     /// The simulated GPS reading as (latitude, longitude, altitude) in (degrees, degrees, meters).
     /// Derived from the drone's Unity world position using a fixed reference point.
     /// Altitude is meters above sea level.

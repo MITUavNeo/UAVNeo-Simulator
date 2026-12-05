@@ -14,6 +14,13 @@ public class MainMenu : MonoBehaviour
     /// </summary>
     [SerializeField]
     private GameObject numDrones;
+
+    /// <summary>
+    /// The version label in the corner of the menu; shows PlayerSettings.bundleVersion (Application.version),
+    /// so a build-time version label is visible.
+    /// </summary>
+    [SerializeField]
+    private Text versionText;
     #endregion
 
     #region Constants
@@ -356,6 +363,29 @@ public class MainMenu : MonoBehaviour
 
         // Begin with the previous level selection
         this.HandleLevelCollectionDropdownChange(MainMenu.prevLevelIndex, LevelManager.LevelManagerMode, LevelManager.NumPlayers);
+
+        if (this.versionText != null)
+        {
+            this.versionText.text = $"Release v{Application.version}";
+        }
+
+        // An automated run (-uavsim-level) goes straight to its level, once per process
+        if (LaunchOptions.TryTakeLevelRequest(out LevelInfo requested))
+        {
+            MainMenu.LoadLevel(requested, LaunchOptions.Current.Mode);
+        }
+    }
+
+    /// <summary>
+    /// Loads a level directly in a mode with one drone, as BeginSimulation does for the menu's selection
+    /// (without the username reminder). Used by launch options and tests.
+    /// </summary>
+    public static void LoadLevel(LevelInfo level, LevelManagerMode mode)
+    {
+        LevelManager.NumPlayers = 1;
+        LevelManager.LevelManagerMode = mode;
+        LevelManager.LevelInfo = level;
+        SceneManager.LoadScene(mode == LevelManagerMode.Autograder ? level.AutograderBuildIndex : level.BuildIndex, LoadSceneMode.Single);
     }
 
     private void Update()

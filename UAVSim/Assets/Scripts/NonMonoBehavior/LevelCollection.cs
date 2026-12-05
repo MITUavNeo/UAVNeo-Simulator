@@ -247,6 +247,28 @@ public class LevelCollection
             }
         },
 
+        // Built from the course layout shared with RacecarSim by Assets/Scripts/Editor/MiniGrandPrixBuilder.cs
+        new LevelCollection()
+        {
+            DisplayName = "Mini Grand Prix",
+            ShortName = "MGP",
+            Levels = new LevelInfo[]
+            {
+                new LevelInfo()
+                {
+                    DisplayName = "Mini Grand Prix: Fall 2026",
+                    BuildIndex = 63,
+                    NumCheckpoints = 1,
+                    AutograderBuildIndex = 64,
+                    AutograderLevelCode = "mgp2026_fall",
+                    AutograderLevels = new AutograderLevelInfo[]
+                    {
+                        new AutograderLevelInfo() { Title = "Mini Grand Prix: Fall 2026", Description = "Fly through the gate (10 points), then cross the finish line (15 points).", MaxPoints = 25, TimeLimit = 120 },
+                    }
+                },
+            }
+        },
+
         /* --- Hidden for the v1.0.0 release: the Grand Prix capstone draws on Labs F–I, which are not being shipped yet. ---
         new LevelCollection()
         {

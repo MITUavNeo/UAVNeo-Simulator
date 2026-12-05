@@ -5,6 +5,30 @@ All notable changes to UAVSim are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-05
+
+Mini Grand Prix: Fall 2026, the first UAV Grand Prix map, for the Fall 2026 final challenge.
+
+### Added
+- **Mini Grand Prix: Fall 2026** (main menu → Mini Grand Prix). The course from the RACECAR Neo
+  Mini Grand Prix, built to UAV lab standards: 4 m grid cells (8 m corridors, as in Lab B), 14 m
+  walls, stoplights at eye level after launch (7 m), and a glass ceiling.
+  - 25 stoplights in the Lab B colours (red stop, orange left, green straight, blue right).
+  - A blue main line with branches, and 15 pillars plus the east divider.
+  - 12 yellow moving walls that sink into the floor together (3 s up, 2 s down, 3 s down, 2 s up).
+    The main line crosses two of them.
+  - Touching a wall, pillar or moving wall resets the drone to its last checkpoint.
+  - Autograder: fly through the gate (10 points), then cross the finish line (15 points), within
+    2 minutes. The finish counts only after the gate, and both count only in the race direction.
+    Score code `mgp2026_fall`.
+- `drone.physics.get_position()` now works in the simulator. It returns the drone's true world
+  position (east, up, north) in meters, and `drone.flight.goto_position()` relies on it.
+- The main menu shows the release version.
+
+### Fixed
+- The drone's centre body is now gold, matching the dome and battery chamber (it was white).
+- Leaving a level no longer logs a socket error from the Python connection.
+
 ## [1.0.0] - 2026-06-27
 
 First standalone release of the UAV/drone simulator. Replaces the inherited

@@ -1336,7 +1336,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1850467628}
-        m_TargetAssemblyTypeName: SettingsUI, Assembly-CSharp
+        m_TargetAssemblyTypeName: SettingsUI, UAVSim
         m_MethodName: ColorChanged
         m_Mode: 1
         m_Arguments:
@@ -1484,7 +1484,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1850467628}
-        m_TargetAssemblyTypeName: SettingsUI, Assembly-CSharp
+        m_TargetAssemblyTypeName: SettingsUI, UAVSim
         m_MethodName: ColorChanged
         m_Mode: 1
         m_Arguments:
@@ -1586,7 +1586,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1850467628}
-        m_TargetAssemblyTypeName: SettingsUI, Assembly-CSharp
+        m_TargetAssemblyTypeName: SettingsUI, UAVSim
         m_MethodName: ColorChanged
         m_Mode: 1
         m_Arguments:
@@ -2456,7 +2456,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1850467628}
-        m_TargetAssemblyTypeName: SettingsUI, Assembly-CSharp
+        m_TargetAssemblyTypeName: SettingsUI, UAVSim
         m_MethodName: ColorChanged
         m_Mode: 1
         m_Arguments:
@@ -4568,7 +4568,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1850467628}
-        m_TargetAssemblyTypeName: SettingsUI, Assembly-CSharp
+        m_TargetAssemblyTypeName: SettingsUI, UAVSim
         m_MethodName: ColorChanged
         m_Mode: 1
         m_Arguments:
@@ -4665,7 +4665,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1850467628}
-        m_TargetAssemblyTypeName: SettingsUI, Assembly-CSharp
+        m_TargetAssemblyTypeName: SettingsUI, UAVSim
         m_MethodName: ColorChanged
         m_Mode: 1
         m_Arguments:
@@ -5111,7 +5111,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1850467628}
-        m_TargetAssemblyTypeName: SettingsUI, Assembly-CSharp
+        m_TargetAssemblyTypeName: SettingsUI, UAVSim
         m_MethodName: ColorChanged
         m_Mode: 1
         m_Arguments:
@@ -6099,7 +6099,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1850467628}
-        m_TargetAssemblyTypeName: SettingsUI, Assembly-CSharp
+        m_TargetAssemblyTypeName: SettingsUI, UAVSim
         m_MethodName: ColorChanged
         m_Mode: 1
         m_Arguments:
@@ -6424,7 +6424,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1850467628}
-        m_TargetAssemblyTypeName: SettingsUI, Assembly-CSharp
+        m_TargetAssemblyTypeName: SettingsUI, UAVSim
         m_MethodName: ColorChanged
         m_Mode: 1
         m_Arguments:
@@ -11170,7 +11170,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1850467628}
-        m_TargetAssemblyTypeName: SettingsUI, Assembly-CSharp
+        m_TargetAssemblyTypeName: SettingsUI, UAVSim
         m_MethodName: ColorChanged
         m_Mode: 1
         m_Arguments:
@@ -11700,7 +11700,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1850467628}
-        m_TargetAssemblyTypeName: SettingsUI, Assembly-CSharp
+        m_TargetAssemblyTypeName: SettingsUI, UAVSim
         m_MethodName: ColorChanged
         m_Mode: 1
         m_Arguments:
@@ -12132,7 +12132,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1850467628}
-        m_TargetAssemblyTypeName: SettingsUI, Assembly-CSharp
+        m_TargetAssemblyTypeName: SettingsUI, UAVSim
         m_MethodName: ColorChanged
         m_Mode: 1
         m_Arguments:
@@ -13008,7 +13008,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1850467628}
-        m_TargetAssemblyTypeName: SettingsUI, Assembly-CSharp
+        m_TargetAssemblyTypeName: SettingsUI, UAVSim
         m_MethodName: ColorChanged
         m_Mode: 1
         m_Arguments:
@@ -13851,7 +13851,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1850467628}
-        m_TargetAssemblyTypeName: SettingsUI, Assembly-CSharp
+        m_TargetAssemblyTypeName: SettingsUI, UAVSim
         m_MethodName: ColorChanged
         m_Mode: 1
         m_Arguments:
@@ -14918,7 +14918,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1850467628}
-        m_TargetAssemblyTypeName: SettingsUI, Assembly-CSharp
+        m_TargetAssemblyTypeName: SettingsUI, UAVSim
         m_MethodName: ColorChanged
         m_Mode: 1
         m_Arguments:
@@ -15433,7 +15433,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1850467628}
-        m_TargetAssemblyTypeName: SettingsUI, Assembly-CSharp
+        m_TargetAssemblyTypeName: SettingsUI, UAVSim
         m_MethodName: ColorChanged
         m_Mode: 1
         m_Arguments:
@@ -15661,7 +15661,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1850467628}
-        m_TargetAssemblyTypeName: SettingsUI, Assembly-CSharp
+        m_TargetAssemblyTypeName: SettingsUI, UAVSim
         m_MethodName: ColorChanged
         m_Mode: 1
         m_Arguments:
@@ -17060,7 +17060,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1850467628}
-        m_TargetAssemblyTypeName: SettingsUI, Assembly-CSharp
+        m_TargetAssemblyTypeName: SettingsUI, UAVSim
         m_MethodName: ColorChanged
         m_Mode: 1
         m_Arguments:
@@ -17193,7 +17193,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1850467628}
-        m_TargetAssemblyTypeName: SettingsUI, Assembly-CSharp
+        m_TargetAssemblyTypeName: SettingsUI, UAVSim
         m_MethodName: ColorChanged
         m_Mode: 1
         m_Arguments:
@@ -17634,7 +17634,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1850467628}
-        m_TargetAssemblyTypeName: SettingsUI, Assembly-CSharp
+        m_TargetAssemblyTypeName: SettingsUI, UAVSim
         m_MethodName: ColorChanged
         m_Mode: 1
         m_Arguments:
@@ -17815,7 +17815,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1850467628}
-        m_TargetAssemblyTypeName: SettingsUI, Assembly-CSharp
+        m_TargetAssemblyTypeName: SettingsUI, UAVSim
         m_MethodName: ColorChanged
         m_Mode: 1
         m_Arguments:
@@ -18028,7 +18028,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1850467628}
-        m_TargetAssemblyTypeName: SettingsUI, Assembly-CSharp
+        m_TargetAssemblyTypeName: SettingsUI, UAVSim
         m_MethodName: ColorChanged
         m_Mode: 1
         m_Arguments:
@@ -18871,7 +18871,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1850467628}
-        m_TargetAssemblyTypeName: SettingsUI, Assembly-CSharp
+        m_TargetAssemblyTypeName: SettingsUI, UAVSim
         m_MethodName: ColorChanged
         m_Mode: 1
         m_Arguments:
@@ -19145,6 +19145,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   numDrones: {fileID: 1606082660}
+  versionText: {fileID: 2030344260}
 --- !u!1 &1832980083
 GameObject:
   m_ObjectHideFlags: 0
@@ -22495,7 +22496,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1850467628}
-        m_TargetAssemblyTypeName: SettingsUI, Assembly-CSharp
+        m_TargetAssemblyTypeName: SettingsUI, UAVSim
         m_MethodName: ColorChanged
         m_Mode: 1
         m_Arguments:

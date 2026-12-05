@@ -22,6 +22,8 @@ UAVSim is a Unity-based simulator for an educational quadrotor drone. It pairs w
 
 See [CHANGELOG.md](./CHANGELOG.md) for a full version history. Highlights:
 
+- **v1.0.1** - Mini Grand Prix: Fall 2026, the first UAV Grand Prix map, for the Fall 2026 final challenge (score code `mgp2026_fall`). `drone.physics.get_position()` now works in the simulator, and the drone's centre body matches the gold dome.
+  
 - **v1.0.0** - Redesign efforts to labs, autograder, UI, and curriculum. Arena prefab added
   to reinforce theming, as well as standardizing lighting to prevent unwanted scene bakes.
   Scenes are now procedurally generated on start, including the ones within the autograder.
